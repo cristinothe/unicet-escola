@@ -1,7 +1,7 @@
 const db = require('../database/db');
 
 class TurmasController {
-  // #swagger.tags = ['TURMA']
+  // #swagger.tags = ['TURMAS']
   // #swagger.summary = 'Listar todos as turmas cadastrados'
   static listarTodos(req, res) {
     db.all(`SELECT turmas.*, 
