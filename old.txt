@@ -1,0 +1,47 @@
+
+    const conflitoSql = `
+      SELECT id, turma_id, professor_id, horaInicio, horaFim FROM horarios
+      WHERE diaSemana = ?
+        AND (turma_id = ? OR professor_id = ?)
+        AND (horaInicio < ? AND horaFim > ?)
+      LIMIT 1
+    `;
+
+    db.get(conflitoSql, [diaSemana, turma_id, professor_id, horaFim, horaInicio], (err, conflito) => {
+      if (err) return res.status(500).json({ erro: err.message });
+
+      if (conflito) {
+        const motivo = conflito.turmaId == turmaId
+          ? `A turma já possui aula no intervalo de ${conflito.horaInicio} às ${conflito.horaFim}.`
+          : `O professor já possui aula agendada no intervalo de ${conflito.horaInicio} às ${conflito.horaFim}.`;
+
+        return res.status(409).json({
+          erro: "Conflito de horário.",
+          detalhe: motivo
+        });
+      }
+
+
+       // Ignora o próprio registro (id != ?) ao validar sobreposição
+    const conflitoSql = `
+      SELECT id, turmaId, professorId, horaInicio, horaFim FROM horarios
+      WHERE diaSemana = ?
+        AND id != ?
+        AND (turmaId = ? OR professorId = ?)
+        AND (horaInicio < ? AND horaFim > ?)
+      LIMIT 1
+    `;
+
+    db.get(conflitoSql, [diaSemana, id, turmaId, professorId, horaFim, horaInicio], (err, conflito) => {
+      if (err) return res.status(500).json({ erro: err.message });
+
+      if (conflito) {
+        const motivo = conflito.turmaId == turmaId
+          ? `A turma já possui aula no intervalo de ${conflito.horaInicio} às ${conflito.horaFim}.`
+          : `O professor já possui aula agendada no intervalo de ${conflito.horaInicio} às ${conflito.horaFim}.`;
+
+        return res.status(409).json({
+          erro: "Conflito de horário.",
+          detalhe: motivo
+        });
+      }

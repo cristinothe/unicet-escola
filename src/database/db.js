@@ -57,7 +57,8 @@ CREATE TABLE IF NOT EXISTS matriculas (
      status TEXT DEFAULT 'ATIVA',
      FOREIGN KEY (estudante_id) REFERENCES estudantes(id),
      FOREIGN KEY (curso_id) REFERENCES cursos(id)
-)`);
+    )
+  `);
 
 
  db.run(`
@@ -107,6 +108,22 @@ CREATE TABLE IF NOT EXISTS matriculas (
       presente INTEGER NOT NULL DEFAULT 1,
       FOREIGN KEY (matricula_id) REFERENCES matriculas(id),
       FOREIGN KEY (turma_id) REFERENCES turmas(id)
+    )
+  `);
+
+  db.run(`
+    CREATE TABLE IF NOT EXISTS horarios (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      turma_id INTEGER NOT NULL,
+      disciplina_id INTEGER NOT NULL,
+      professor_id INTEGER NOT NULL,
+      diaSemana INTEGER NOT NULL,
+      horaInicio TEXT NOT NULL,
+      horaFim TEXT NOT NULL,
+      sala TEXT,
+      FOREIGN KEY (turma_id) REFERENCES turmas(id),
+      FOREIGN KEY (disciplina_id) REFERENCES disciplinas(id),
+      FOREIGN KEY (professor_id) REFERENCES professores(id)
     )
   `);
 
