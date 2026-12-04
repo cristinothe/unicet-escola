@@ -85,7 +85,11 @@ CREATE TABLE IF NOT EXISTS matriculas (
     )
   `);
 
+<<<<<<< HEAD
  db.run(`
+=======
+  db.run(`
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
     CREATE TABLE IF NOT EXISTS turmas (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       codigoTurma TEXT NOT NULL UNIQUE,
@@ -111,6 +115,7 @@ CREATE TABLE IF NOT EXISTS matriculas (
     )
   `);
 
+<<<<<<< HEAD
   db.run(`
     CREATE TABLE IF NOT EXISTS horarios (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -126,6 +131,8 @@ CREATE TABLE IF NOT EXISTS matriculas (
       FOREIGN KEY (professor_id) REFERENCES professores(id)
     )
   `);
+=======
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
 
 });
 module.exports = db;

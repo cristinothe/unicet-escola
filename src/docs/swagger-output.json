@@ -58,6 +58,29 @@
         }
       }
     },
+    "/estudante/nome": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "nome",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
     "/estudante/{id}": {
       "get": {
         "description": "",
@@ -137,26 +160,6 @@
           },
           "404": {
             "description": "Not Found"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      }
-    },
-    "/estudante/nome": {
-      "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "nome",
-            "in": "query",
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
@@ -918,9 +921,12 @@
           "400": {
             "description": "Bad Request"
           },
+<<<<<<< HEAD
           "409": {
             "description": "Conflict"
           },
+=======
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
           "500": {
             "description": "Internal Server Error"
           }
@@ -1019,7 +1025,11 @@
         }
       }
     },
+<<<<<<< HEAD
     "/horarios": {
+=======
+    "/frequencia": {
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
       "get": {
         "description": "",
         "responses": {
@@ -1040,6 +1050,7 @@
             "schema": {
               "type": "object",
               "properties": {
+<<<<<<< HEAD
                 "turma_id": {
                   "example": "any"
                 },
@@ -1059,6 +1070,18 @@
                   "example": "any"
                 },
                 "sala": {
+=======
+                "matricula_id": {
+                  "example": "any"
+                },
+                "turma_id": {
+                  "example": "any"
+                },
+                "dataAula": {
+                  "example": "any"
+                },
+                "presente": {
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
                   "example": "any"
                 }
               }
@@ -1078,7 +1101,11 @@
         }
       }
     },
+<<<<<<< HEAD
     "/horarios/{id}": {
+=======
+    "/frequencia/{id}": {
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
       "get": {
         "description": "",
         "parameters": [
@@ -1116,6 +1143,7 @@
             "schema": {
               "type": "object",
               "properties": {
+<<<<<<< HEAD
                 "turma_id": {
                   "example": "any"
                 },
@@ -1135,6 +1163,18 @@
                   "example": "any"
                 },
                 "sala": {
+=======
+                "matricula_id": {
+                  "example": "any"
+                },
+                "turma_id": {
+                  "example": "any"
+                },
+                "dataAula": {
+                  "example": "any"
+                },
+                "presente": {
+>>>>>>> c6456ce1bbfa3c7025de4da7b321450630055495
                   "example": "any"
                 }
               }
