@@ -1,9 +1,10 @@
 const db = require('../database/db');
 
 class TurmasController {
-  // #swagger.tags = ['TURMAS']
-  // #swagger.summary = 'Listar todos as turmas cadastrados'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['TURMAS']
+  // #swagger.summary = 'Listar todos as turmas cadastrados'
     db.all(`SELECT turmas.*, 
              disciplinas.nome AS nomeDisciplina, 
              professores.nome AS nomeProfessor 
@@ -15,9 +16,10 @@ class TurmasController {
     });
   }
 
-  // #swagger.tags = ['TURMAS']
-  // #swagger.summary = 'Listar turma por Id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['TURMAS']
+  // #swagger.summary = 'Listar turma por Id'
     const { id } = req.params;
     db.get(`SELECT turmas.*, 
              disciplinas.nome AS nomeDisciplina, 
@@ -32,9 +34,10 @@ class TurmasController {
     });
   }
 
-  // #swagger.tags = ['TURMAS']
-  // #swagger.summary = 'Salvar curso cadastrado'
+ 
   static salvar(req, res) {
+     // #swagger.tags = ['TURMAS']
+  // #swagger.summary = 'Salvar curso cadastrado'
     const {codigoTurma, semestre, horario, disciplina_id, professor_id } = req.body;
     if (!codigoTurma || !semestre) {
       return res.status(400).json({ erro: "codigo da Turma e semestre são obrigatórios." });
@@ -56,9 +59,10 @@ class TurmasController {
     });
   }
 
+  static editar(req, res) {
+    
   // #swagger.tags = ['TURMAS']
   // #swagger.summary = 'Editar turma'
-  static editar(req, res) {
     const { id } = req.params;
     const {codigoTurma, semestre, horario, disciplina_id, professor_id } = req.body;
 
@@ -70,9 +74,10 @@ class TurmasController {
     });
   }
 
-  // #swagger.tags = ['TURMA']
-  // #swagger.summary = 'Deletar turma'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['TURMA']
+  // #swagger.summary = 'Deletar turma'
     const { id } = req.params;
     db.run("DELETE FROM turmas WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

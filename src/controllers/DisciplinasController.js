@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class DisciplinasController {
-  // #swagger.tags = ['DISCIPLINAS']
-  // #swagger.summary = 'Listar todas as disciplinas cadastrados'
+ 
   static listarTodos(req, res) {
+     // #swagger.tags = ['DISCIPLINAS']
+  // #swagger.summary = 'Listar todas as disciplinas cadastrados'
     db.all("SELECT * FROM disciplinas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['DISCIPLINAS']
-  // #swagger.summary = 'Listar disciplinas por Id'
+
   static listarPorId(req, res) {
+      // #swagger.tags = ['DISCIPLINAS']
+  // #swagger.summary = 'Listar disciplinas por Id'
     const { id } = req.params;
     db.get("SELECT * FROM disciplinas WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class DisciplinasController {
     });
   }
 
-  // #swagger.tags = ['DISCIPLINAS']
-  // #swagger.summary = 'Salvar disciplina cadastrada'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['DISCIPLINAS']
+  // #swagger.summary = 'Salvar disciplina cadastrada'
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
     if (!nome || !codigo) {
       return res.status(400).json({ erro: "Nome e codigo são obrigatórios." });
@@ -43,9 +46,10 @@ class DisciplinasController {
     });
   }
 
-  // #swagger.tags = ['DISCIPLINAS']
-  // #swagger.summary = 'Editar disciplina'
+  
   static editar(req, res) {
+    // #swagger.tags = ['DISCIPLINAS']
+  // #swagger.summary = 'Editar disciplina'
     const { id } = req.params;
     const { nome, codigo, cargaHoraria, curso_id} = req.body;
 
@@ -57,9 +61,10 @@ class DisciplinasController {
     });
   }
 
-  // #swagger.tags = ['DISCIPLINAS']
-  // #swagger.summary = 'Deletar disciplina'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['DISCIPLINAS']
+  // #swagger.summary = 'Deletar disciplina'
     const { id } = req.params;
     db.run("DELETE FROM disciplinas WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

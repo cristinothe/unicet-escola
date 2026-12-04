@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class MatriculaController {
-  // #swagger.tags = ['MATRICULAS']
-  // #swagger.summary = 'Listar todas as matriculas cadastradas'
+
   static listarTodos(req, res) {
+      // #swagger.tags = ['MATRICULAS']
+  // #swagger.summary = 'Listar todas as matriculas cadastradas'
     db.all("SELECT * FROM matriculas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['MATRICULAS']
-  // #swagger.summary = 'Listar matricula por Id'
+
   static listarPorId(req, res) {
+      // #swagger.tags = ['MATRICULAS']
+  // #swagger.summary = 'Listar matricula por Id'
     const { id } = req.params;
     db.get("SELECT * FROM matriculas WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class MatriculaController {
     });
   }
 
+  static salvar(req, res) {
+    
   // #swagger.tags = ['MATRICULAS']
   // #swagger.summary = 'Salvar matricula cadastrada'
-  static salvar(req, res) {
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status } = req.body;
     if (!numeroMatricula|| !estudante_id) {
       return res.status(400).json({ erro: "estudante_id e curso_id são obrigatórios." });
@@ -45,9 +48,10 @@ class MatriculaController {
     });
   }
 
-  // #swagger.tags = ['MATRICULAS']
-  // #swagger.summary = 'Editar matricula'
+  
   static editar(req, res) {
+    // #swagger.tags = ['MATRICULAS']
+  // #swagger.summary = 'Editar matricula'
     const { id } = req.params;
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status} = req.body;
 
@@ -59,9 +63,10 @@ class MatriculaController {
     });
   }
 
-  // #swagger.tags = ['MATRICULAS']
-  // #swagger.summary = 'Deletar matricula'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['MATRICULAS']
+  // #swagger.summary = 'Deletar matricula'
     const { id } = req.params;
     db.run("DELETE FROM matriculas WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

@@ -1,9 +1,10 @@
 const db = require('../database/db');
 
 class HorariosController {
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Listar todos os horários cadastrados'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Listar todos os horários cadastrados'
     const sql = `SELECT * FROM horarios ORDER BY diaSemana ASC, horaInicio ASC`;
     db.all(sql, [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -11,9 +12,10 @@ class HorariosController {
     });
   }
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Listar horário por ID'
+ 
   static listarPorId(req, res) {
+     // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Listar horário por ID'
     const { id } = req.params;
     db.get("SELECT * FROM horarios WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -22,9 +24,10 @@ class HorariosController {
     });
   }
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Listar grade semanal de uma turma'
+  
   static listarPorTurma(req, res) {
+    // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Listar grade semanal de uma turma'
     const { turma_id } = req.params;
     const sql = `
       SELECT * FROM horarios
@@ -37,9 +40,10 @@ class HorariosController {
     });
   }
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Listar agenda semanal de um professor'
+
   static listarPorProfessor(req, res) {
+      // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Listar agenda semanal de um professor'
     const { professor_id } = req.params;
     const sql = `
       SELECT * FROM horarios
@@ -52,9 +56,10 @@ class HorariosController {
     });
   }
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Salvar novo horário na grade'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Salvar novo horário na grade'
     const { turma_id, disciplina_id, professor_id, diaSemana, horaInicio, horaFim, sala } = req.body;
 
     if (!turma_id || !disciplina_id || !professor_id || !diaSemana || !horaInicio || !horaFim) {
@@ -95,9 +100,10 @@ class HorariosController {
     }
   
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Editar horário existente'
+ 
   static editar(req, res) {
+     // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Editar horário existente'
     const { id } = req.params;
     const { turma_id, disciplina_id, professor_id, diaSemana, horaInicio, horaFim, sala } = req.body;
 
@@ -141,9 +147,10 @@ class HorariosController {
     }
   
 
-  // #swagger.tags = ['HORARIOS']
-  // #swagger.summary = 'Deletar horário'
+ 
   static deletar(req, res) {
+     // #swagger.tags = ['HORARIOS']
+  // #swagger.summary = 'Deletar horário'
     const { id } = req.params;
     db.run("DELETE FROM horarios WHERE id = ?", [id], function (err) {
       if (err) return res.status(500).json({ erro: err.message });

@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class FrequenciaController {
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Listar todas as frequências cadastradas'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Listar todas as frequências cadastradas'
     db.all('SELECT * FROM frequencias ORDER BY id DESC', [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Listar frequência por ID'
+ 
   static listarPorId(req, res) {
+     // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Listar frequência por ID'
     const { id } = req.params;
     db.get('SELECT * FROM frequencias WHERE id = ?', [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Listar histórico de frequência por matrícula'
+  
   static listarPorMatricula(req, res) {
+    // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Listar histórico de frequência por matrícula'
     const { matricula_id } = req.params;
 
     const sql = `
@@ -54,9 +57,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Salvar nova frequência'
+
   static salvar(req, res) {
+      // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Salvar nova frequência'
     const { matricula_id, turma_id, dataAula, presente } = req.body;
 
     if (!matricula_id || !turma_id || !dataAula) {
@@ -90,9 +94,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Editar frequência'
+ 
   static editar(req, res) {
+     // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Editar frequência'
     const { id } = req.params;
     const { matricula_id, turma_id, dataAula, presente } = req.body;
 
@@ -126,9 +131,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['FREQUENCIA']
-  // #swagger.summary = 'Deletar frequência'
+
   static deletar(req, res) {
+      // #swagger.tags = ['FREQUENCIA']
+  // #swagger.summary = 'Deletar frequência'
     const { id } = req.params;
 
     db.run('DELETE FROM frequencias WHERE id = ?', [id], function (err) {

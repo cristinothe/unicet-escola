@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class ProfessoresController {
-  // #swagger.tags = ['Professores']
-  // #swagger.summary = 'Listar todos os professores cadastrados'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Listar todos os professores cadastrados'
     db.all("SELECT * FROM professores", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Professores']
-  // #swagger.summary = 'Listar professor por Id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Listar professor por Id'
     const { id } = req.params;
     db.get("SELECT * FROM professores WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class ProfessoresController {
     });
   }
 
-  // #swagger.tags = ['Professores']
-  // #swagger.summary = 'Salvar professor'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Salvar professor'
     const { nome, email, titulacao, telefone } = req.body;
     if (!nome || !email) {
       return res.status(400).json({ erro: "Nome e email são obrigatórios." });
@@ -49,9 +52,10 @@ class ProfessoresController {
     });
   }
 
-  // #swagger.tags = ['Professores']
-  // #swagger.summary = 'Editar professor'
+
   static editar(req, res) {
+      // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Editar professor'
     const { id } = req.params;
     const { nome, email, titulacao, telefone } = req.body;
 
@@ -63,9 +67,10 @@ class ProfessoresController {
     });
   }
 
-  // #swagger.tags = ['Professores']
-  // #swagger.summary = 'Deletar professor'
+ 
   static deletar(req, res) {
+     // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Deletar professor'
     const { id } = req.params;
     db.run("DELETE FROM professores WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

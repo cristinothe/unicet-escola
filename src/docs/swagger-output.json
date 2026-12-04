@@ -13,6 +13,10 @@
   "paths": {
     "/estudante": {
       "get": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Listar todos os Estudantes cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -24,6 +28,10 @@
         }
       },
       "post": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Salvar Estudante cadastrado",
         "description": "",
         "parameters": [
           {
@@ -60,6 +68,10 @@
     },
     "/estudante/nome": {
       "get": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Listar Estudante por nome",
         "description": "",
         "parameters": [
           {
@@ -83,6 +95,10 @@
     },
     "/estudante/{id}": {
       "get": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Listar Estudante por Id",
         "description": "",
         "parameters": [
           {
@@ -105,6 +121,10 @@
         }
       },
       "put": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Editar Estudante",
         "description": "",
         "parameters": [
           {
@@ -145,6 +165,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "ESTUDANTES"
+        ],
+        "summary": "Deletar Estudante",
         "description": "",
         "parameters": [
           {
@@ -169,6 +193,10 @@
     },
     "/cursos": {
       "get": {
+        "tags": [
+          "CURSOS"
+        ],
+        "summary": "Listar todos os cursos cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -180,6 +208,10 @@
         }
       },
       "post": {
+        "tags": [
+          "CURSOS"
+        ],
+        "summary": "Salvar curso cadastrado",
         "description": "",
         "parameters": [
           {
@@ -216,6 +248,10 @@
     },
     "/cursos/{id}": {
       "get": {
+        "tags": [
+          "CURSOS"
+        ],
+        "summary": "Listar curso por Id",
         "description": "",
         "parameters": [
           {
@@ -238,6 +274,10 @@
         }
       },
       "put": {
+        "tags": [
+          "CURSOS"
+        ],
+        "summary": "Editar curso",
         "description": "",
         "parameters": [
           {
@@ -278,6 +318,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "CURSOS"
+        ],
+        "summary": "Deletar curso",
         "description": "",
         "parameters": [
           {
@@ -302,6 +346,10 @@
     },
     "/disciplinas": {
       "get": {
+        "tags": [
+          "DISCIPLINAS"
+        ],
+        "summary": "Listar todas as disciplinas cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -313,6 +361,10 @@
         }
       },
       "post": {
+        "tags": [
+          "DISCIPLINAS"
+        ],
+        "summary": "Salvar disciplina cadastrada",
         "description": "",
         "parameters": [
           {
@@ -352,6 +404,10 @@
     },
     "/disciplinas/{id}": {
       "get": {
+        "tags": [
+          "DISCIPLINAS"
+        ],
+        "summary": "Listar disciplinas por Id",
         "description": "",
         "parameters": [
           {
@@ -374,6 +430,10 @@
         }
       },
       "put": {
+        "tags": [
+          "DISCIPLINAS"
+        ],
+        "summary": "Editar disciplina",
         "description": "",
         "parameters": [
           {
@@ -417,6 +477,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "DISCIPLINAS"
+        ],
+        "summary": "Deletar disciplina",
         "description": "",
         "parameters": [
           {
@@ -441,6 +505,10 @@
     },
     "/matricula": {
       "get": {
+        "tags": [
+          "MATRICULAS"
+        ],
+        "summary": "Listar todas as matriculas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -452,6 +520,10 @@
         }
       },
       "post": {
+        "tags": [
+          "MATRICULAS"
+        ],
+        "summary": "Salvar matricula cadastrada",
         "description": "",
         "parameters": [
           {
@@ -494,6 +566,10 @@
     },
     "/matricula/{id}": {
       "get": {
+        "tags": [
+          "MATRICULAS"
+        ],
+        "summary": "Listar matricula por Id",
         "description": "",
         "parameters": [
           {
@@ -516,6 +592,10 @@
         }
       },
       "put": {
+        "tags": [
+          "MATRICULAS"
+        ],
+        "summary": "Editar matricula",
         "description": "",
         "parameters": [
           {
@@ -562,6 +642,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "MATRICULAS"
+        ],
+        "summary": "Deletar matricula",
         "description": "",
         "parameters": [
           {
@@ -586,6 +670,10 @@
     },
     "/professor": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Listar todos os professores cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -597,6 +685,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Salvar professor",
         "description": "",
         "parameters": [
           {
@@ -639,6 +731,10 @@
     },
     "/professor/{id}": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Listar professor por Id",
         "description": "",
         "parameters": [
           {
@@ -661,6 +757,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Editar professor",
         "description": "",
         "parameters": [
           {
@@ -704,6 +804,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Deletar professor",
         "description": "",
         "parameters": [
           {
@@ -728,6 +832,10 @@
     },
     "/notas": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Listar todas as Notas cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -739,6 +847,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Salvar Nota cadastrada",
         "description": "",
         "parameters": [
           {
@@ -781,6 +893,10 @@
     },
     "/notas/{id}": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Listar Nota por Id",
         "description": "",
         "parameters": [
           {
@@ -803,6 +919,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Editar Nota",
         "description": "",
         "parameters": [
           {
@@ -852,6 +972,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Deletar Nota",
         "description": "",
         "parameters": [
           {
@@ -876,6 +1000,10 @@
     },
     "/turma": {
       "get": {
+        "tags": [
+          "TURMAS"
+        ],
+        "summary": "Listar todos as turmas cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -887,6 +1015,10 @@
         }
       },
       "post": {
+        "tags": [
+          "TURMAS"
+        ],
+        "summary": "Salvar curso cadastrado",
         "description": "",
         "parameters": [
           {
@@ -929,6 +1061,10 @@
     },
     "/turma/{id}": {
       "get": {
+        "tags": [
+          "TURMAS"
+        ],
+        "summary": "Listar turma por Id",
         "description": "",
         "parameters": [
           {
@@ -951,6 +1087,10 @@
         }
       },
       "put": {
+        "tags": [
+          "TURMAS"
+        ],
+        "summary": "Editar turma",
         "description": "",
         "parameters": [
           {
@@ -997,6 +1137,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "TURMA"
+        ],
+        "summary": "Deletar turma",
         "description": "",
         "parameters": [
           {
@@ -1021,6 +1165,10 @@
     },
     "/horarios": {
       "get": {
+        "tags": [
+          "HORARIOS"
+        ],
+        "summary": "Listar todos os horários cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -1032,6 +1180,10 @@
         }
       },
       "post": {
+        "tags": [
+          "HORARIOS"
+        ],
+        "summary": "Salvar novo horário na grade",
         "description": "",
         "parameters": [
           {
@@ -1080,6 +1232,10 @@
     },
     "/horarios/{id}": {
       "get": {
+        "tags": [
+          "HORARIOS"
+        ],
+        "summary": "Listar horário por ID",
         "description": "",
         "parameters": [
           {
@@ -1102,6 +1258,10 @@
         }
       },
       "put": {
+        "tags": [
+          "HORARIOS"
+        ],
+        "summary": "Editar horário existente",
         "description": "",
         "parameters": [
           {
@@ -1157,6 +1317,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "HORARIOS"
+        ],
+        "summary": "Deletar horário",
         "description": "",
         "parameters": [
           {
